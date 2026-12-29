@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dublê - Gerador de dados</title>
+<link rel="stylesheet" href="popup.css">
+<script type="module" src="popup.js"></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM9 14l2.2 2.2 4.300-4.700"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V5a1 1 0 0 1 1-1h10v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-insert" viewBox="0 0 24 24"><path d="M12 5h7a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7M3 12h11M10 8l4 4-4 4"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.400-5.700L20 8.500M20 4v4.500h-4.500"/></symbol>
+</svg>
+
+<section class="screen" id="home">
+  <header>
+    <svg class="logo" aria-hidden="true"><use href="#i-doc"/></svg>
+    <h1>Dublê - Gerador de dados</h1>
+    <button class="quiet link" data-go="batch">Em lote</button>
+    <button class="quiet icon" data-toggle="dark" aria-label="Alternar tema claro e escuro" title="Alternar tema"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="quiet icon" data-go="settings" aria-label="Configurações" title="Configurações"><svg aria-hidden="true"><use href="#i-sliders"/></svg></button>
+  </header>
+  <div class="search"><input type="search" id="query" aria-label="Buscar documento" placeholder="Buscar: CPF, placa, cartão…" autocomplete="off"></div>
+  <nav id="tabs" aria-label="Categorias"></nav>
+  <div id="rows"></div>
+  <p id="empty" hidden>Nenhum documento com esse nome. Tente CPF, CNPJ, placa ou CEP.</p>
+  <footer>
+    <div class="status" role="status"></div>
+    <div class="actions">
+      <button class="switch" role="switch" data-toggle="mask"><i></i>Máscara</button>
+      <button class="quiet outline" id="copy-json">Copiar JSON</button>
+      <button class="primary" id="generate-all">Gerar tudo</button>
+    </div>
+  </footer>
+</section>
+
+<section class="screen" id="batch" hidden>
+  <header class="sub"><button class="quiet icon" data-go="home" aria-label="Voltar"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1>Gerar em lote</h1></header>
+  <div class="batch">
+    <div class="fields">
+      <label>Documento<select id="batch-key"></select></label>
+      <label class="qty">Quantidade<input type="number" id="batch-qty" min="1" max="1000"></label>
+    </div>
+    <div class="segments" id="formats" role="group" aria-label="Formato"></div>
+    <pre id="batch-text" tabindex="0" aria-label="Prévia"></pre>
+    <div class="status" role="status"></div>
+    <div class="actions">
+      <button class="switch" role="switch" data-toggle="mask"><i></i>Máscara</button>
+      <button class="quiet outline" id="batch-again">Gerar outros</button>
+      <button class="primary" id="batch-copy">Copiar lista</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="settings" hidden>
+  <header class="sub"><button class="quiet icon" data-go="home" aria-label="Voltar"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h1>Configurações</h1></header>
+  <div class="settings">
+    <button class="switch setting" role="switch" data-toggle="dark"><span>Tema escuro</span><i></i></button>
+    <button class="switch setting" role="switch" data-toggle="mask"><span>Usar máscara<small>Pontos, traços e barras no valor copiado</small></span><i></i></button>
+    <button class="switch setting" role="switch" data-toggle="auto"><span>Copiar ao gerar<small>“Gerar outro” já copia o novo valor</small></span><i></i></button>
+    <label class="setting"><span>Estado<small>Vale para título, telefone, CEP e cidade</small></span><select id="uf"><option value="">Qualquer</option></select></label>
+  </div>
+</section>
+
+<template id="row">
+  <div class="row">
+    <button class="quiet value" data-act="copy"><span class="label"></span><span class="text"><span class="head"></span><b></b></span><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+    <button class="quiet act" data-act="insert" title="Inserir no campo da página"><svg aria-hidden="true"><use href="#i-insert"/></svg></button>
+    <button class="quiet act" data-act="again" title="Gerar outro"><svg aria-hidden="true"><use href="#i-again"/></svg></button>
+  </div>
+</template>
+</body>
+</html>
